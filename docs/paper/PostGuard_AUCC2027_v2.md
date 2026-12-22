@@ -1,5 +1,5 @@
-# แอปพลิเคชันสำหรับตรวจจับและประเมินความเสี่ยงจากท่านั่งแบบเรียลไทม์
-# Application for Real-Time Sitting Posture Detection and Risk Assessment
+# แอปพลิเคชันสำหรับตรวจจับและประเมินความเสี่ยงจากท่านั่งแบบเรียลไทม์ตามเกณฑ์ Modified RULA
+# Application for Real-Time Sitting Posture Detection and Risk Assessment Based on a Modified RULA
 
 > หมายเหตุสำหรับผู้เขียน (ลบก่อนส่ง): **[ต้องเติม: ...]** = ข้อมูลที่ผู้เขียนต้องใส่ **[รอผล: ...]** = ตัวเลขจากการรันบนคลิปเดิมที่กำลังประมวลผล ห้ามส่งโดยยังมีวงเล็บค้าง
 
