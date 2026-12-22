@@ -7,13 +7,13 @@
 
 ## บทคัดย่อ
 
-ออฟฟิศซินโดรมเป็นกลุ่มอาการที่สะสมจากการนั่งทำงานในท่าที่ไม่เหมาะสมเป็นเวลานาน โครงงานนี้พัฒนาแอปพลิเคชัน PostGuard เพื่อตรวจจับท่านั่งและประเมินความเสี่ยงตามเกณฑ์ Modified RULA ที่โครงงานกำหนดแบบเรียลไทม์ ผ่านกล้องเว็บแคมโดยไม่ต้องใช้อุปกรณ์เพิ่มเติม ระบบใช้ MediaPipe ตรวจจับจุดสำคัญของร่างกายส่วนบนและใบหน้า คำนวณมุมเอียงของไหล่ มุมเอียงด้านข้างของคอ และมุมก้ม–เงยของคอหลังชดเชยมุมเอียงของกล้อง จำแนกท่าทางด้วยเกณฑ์มุม และบันทึกค่าพื้นฐานเฉพาะบุคคล (Personal Baseline) เพื่อตรวจการเปลี่ยนแปลงจากท่าเริ่มต้น จากนั้นให้คะแนนด้วย Modified RULA สำหรับกล้องด้านหน้า และติดตามการกะพริบตาด้วยค่า Eye Aspect Ratio การทดสอบใช้วิดีโอที่บันทึกจากผู้เข้าร่วม 2 คนใน 2 สภาพแวดล้อม (ชุด A และ B) เทียบกับข้อมูลอ้างอิงจากผู้สังเกต ผลพบว่าการชดเชยมุมกล้องมีค่า MAE 0.420° ในการทดสอบแบบควบคุม เมื่อใช้เกณฑ์เดียวกับระบบรุ่นปัจจุบัน การตรวจจับไหล่เอียงมีค่า Macro F1 ร้อยละ 99.56 และ 61.77 คอเอียงด้านข้างร้อยละ 99.70 และ 34.58 ในชุด A และ B ตามลำดับ และการตรวจจับก้ม–เงยคอในชุด B มีค่า Accuracy ร้อยละ 98.52 เมื่อวิเคราะห์ย้อนหลังโดยหักค่า Personal Baseline ก่อนจำแนก Macro F1 ของไหล่เอียงในชุด B เพิ่มเป็นร้อยละ 83.03 แต่คอเอียงด้านข้างและก้ม–เงยคอไม่ดีขึ้น ในการนั่งตามธรรมชาติ ระบบตรวจพบเหตุการณ์ท่าทางที่ต้องแจ้งเตือน 92 จาก 282 เหตุการณ์ (ร้อยละ 32.62) การตรวจจับการกะพริบตาในคลิปทดสอบเฉพาะมีค่า Precision ร้อยละ 83.33 และ 97.56 Recall ร้อยละ 52.24 และ 61.54 ในชุด A และ B แต่ในคลิปท่านั่งธรรมชาติลดลงเหลือ Precision ร้อยละ 41.80 และ Recall ร้อยละ 26.78 ระบบประมวลผลได้เฉลี่ย [รอผล] เฟรมต่อวินาที และผ่านการทดสอบซอฟต์แวร์ 772 จาก 774 กรณี ผลแสดงว่าระบบเหมาะสำหรับสร้างความตระหนักถึงพฤติกรรมการนั่ง แต่ยังต้องปรับปรุงความครบถ้วนของการตรวจจับในสภาพการใช้งานจริง
+ออฟฟิศซินโดรมเป็นกลุ่มอาการที่สะสมจากการนั่งทำงานในท่าที่ไม่เหมาะสมเป็นเวลานาน โครงงานนี้พัฒนาแอปพลิเคชัน PostGuard เพื่อตรวจจับท่านั่งและประเมินความเสี่ยงตามเกณฑ์ Modified RULA ที่โครงงานกำหนดแบบเรียลไทม์ ผ่านกล้องเว็บแคมโดยไม่ต้องใช้อุปกรณ์เพิ่มเติม ระบบใช้ MediaPipe ตรวจจับจุดสำคัญของร่างกายส่วนบนและใบหน้า คำนวณมุมเอียงของไหล่ มุมเอียงด้านข้างของคอ และมุมก้ม–เงยของคอหลังชดเชยมุมเอียงของกล้อง จำแนกท่าทางด้วยเกณฑ์มุม และบันทึกค่าพื้นฐานเฉพาะบุคคล (Personal Baseline) เพื่อตรวจการเปลี่ยนแปลงจากท่าเริ่มต้น จากนั้นให้คะแนนด้วย Modified RULA สำหรับกล้องด้านหน้า และติดตามการกะพริบตาด้วยค่า Eye Aspect Ratio การทดสอบใช้วิดีโอที่บันทึกจากผู้เข้าร่วม 2 คนใน 2 สภาพแวดล้อม (ชุด A และ B) เทียบกับข้อมูลอ้างอิงจากผู้สังเกต ผลพบว่าการชดเชยมุมกล้องมีค่า MAE 0.420° ในการทดสอบแบบควบคุม เมื่อใช้เกณฑ์เดียวกับระบบรุ่นปัจจุบัน การตรวจจับไหล่เอียงมีค่า Macro F1 ร้อยละ 99.56 และ 61.77 คอเอียงด้านข้างร้อยละ 99.70 และ 34.58 ในชุด A และ B ตามลำดับ และการตรวจจับก้ม–เงยคอในชุด B มีค่า Accuracy ร้อยละ 98.52 เมื่อวิเคราะห์ย้อนหลังโดยหักค่า Personal Baseline ก่อนจำแนก Macro F1 ของไหล่เอียงในชุด B เพิ่มเป็นร้อยละ 83.03 แต่คอเอียงด้านข้างและก้ม–เงยคอไม่ดีขึ้น ในการนั่งตามธรรมชาติ ระบบตรวจพบเหตุการณ์ท่าทางที่ต้องแจ้งเตือน 92 จาก 282 เหตุการณ์ (ร้อยละ 32.62) และเมื่อรันชุด B ซ้ำด้วยระบบรุ่นปัจจุบันตรวจพบ 26 จาก 70 เหตุการณ์ (ร้อยละ 37.14) การตรวจจับการกะพริบตาในคลิปทดสอบเฉพาะมีค่า Precision ร้อยละ 83.33 และ 97.56 Recall ร้อยละ 52.24 และ 61.54 ในชุด A และ B แต่ในคลิปท่านั่งธรรมชาติลดลงเหลือ Precision ร้อยละ 41.80 และ Recall ร้อยละ 26.78 ระบบประมวลผลได้เฉลี่ย [รอผล] เฟรมต่อวินาที และผ่านการทดสอบซอฟต์แวร์ 772 จาก 774 กรณี ผลแสดงว่าระบบเหมาะสำหรับสร้างความตระหนักถึงพฤติกรรมการนั่ง แต่ยังต้องปรับปรุงความครบถ้วนของการตรวจจับในสภาพการใช้งานจริง
 
 **คำสำคัญ** – ออฟฟิศซินโดรม, Modified RULA, MediaPipe, Personal Baseline, การตรวจจับการกะพริบตา
 
 ## ABSTRACT
 
-Office syndrome develops from prolonged sitting in poor postures. This work presents PostGuard, a webcam-based application that detects sitting posture in real time and assesses risk according to a project-defined Modified RULA, without additional equipment. MediaPipe upper-body and face landmarks are used to compute shoulder tilt, neck lateral tilt, and neck flexion/extension after camera-tilt compensation; postures are classified with angle thresholds, and a personal baseline is recorded to detect changes from the starting posture. Postures are scored with a front-view Modified RULA, and blinks are tracked using the Eye Aspect Ratio. The system was evaluated on videos recorded from two participants in two environments (sets A and B) against observer-labeled reference data. Camera-tilt compensation achieved a mean absolute error of 0.420°. In controlled tests using the thresholds of the current system, macro F1 for shoulder tilt was 99.56% and 61.77%, and for neck lateral tilt 99.70% and 34.58%, in sets A and B respectively; neck flexion/extension accuracy in set B was 98.52%. In an offline analysis that subtracted the personal baseline before classification, shoulder-tilt macro F1 in set B rose to 83.03%, while neck lateral tilt and flexion/extension did not improve. In natural sitting, 92 of 282 target posture events (32.62%) were detected. Blink detection on dedicated blink clips reached 83.33% and 97.56% precision and 52.24% and 61.54% recall in sets A and B, but dropped to 41.80% precision and 26.78% recall in natural sitting. The system processed an average of [รอผล] frames per second, and 772 of 774 software test cases passed. The results indicate that PostGuard is suitable for raising awareness of sitting behavior, while detection completeness in real-world use still needs improvement.
+Office syndrome develops from prolonged sitting in poor postures. This work presents PostGuard, a webcam-based application that detects sitting posture in real time and assesses risk according to a project-defined Modified RULA, without additional equipment. MediaPipe upper-body and face landmarks are used to compute shoulder tilt, neck lateral tilt, and neck flexion/extension after camera-tilt compensation; postures are classified with angle thresholds, and a personal baseline is recorded to detect changes from the starting posture. Postures are scored with a front-view Modified RULA, and blinks are tracked using the Eye Aspect Ratio. The system was evaluated on videos recorded from two participants in two environments (sets A and B) against observer-labeled reference data. Camera-tilt compensation achieved a mean absolute error of 0.420°. In controlled tests using the thresholds of the current system, macro F1 for shoulder tilt was 99.56% and 61.77%, and for neck lateral tilt 99.70% and 34.58%, in sets A and B respectively; neck flexion/extension accuracy in set B was 98.52%. In an offline analysis that subtracted the personal baseline before classification, shoulder-tilt macro F1 in set B rose to 83.03%, while neck lateral tilt and flexion/extension did not improve. In natural sitting, 92 of 282 target posture events (32.62%) were detected; rerunning set B with the current system detected 26 of 70 (37.14%). Blink detection on dedicated blink clips reached 83.33% and 97.56% precision and 52.24% and 61.54% recall in sets A and B, but dropped to 41.80% precision and 26.78% recall in natural sitting. The system processed an average of [รอผล] frames per second, and 772 of 774 software test cases passed. The results indicate that PostGuard is suitable for raising awareness of sitting behavior, while detection completeness in real-world use still needs improvement.
 
 **Keywords** – Office Syndrome, Modified RULA, MediaPipe, Personal Baseline, Blink Detection
 
@@ -292,28 +292,30 @@ Zhang (2000) [8] เสนอวิธีประมาณพารามิเ
 
 ### 6.6 การทดสอบในท่านั่งตามธรรมชาติ
 
-**ตาราง 12** อัตราการตรวจพบเหตุการณ์แยกตามประเภทท่าทาง (เกณฑ์ Production ไหล่ใช้ −2°/+4° ซึ่งต่างจากระบบรุ่นปัจจุบัน)
+**ตาราง 12** อัตราการตรวจพบเหตุการณ์แยกตามประเภทท่าทาง
 
-| ประเภท | ชุด A | ชุด B | รวม | Event Detection Rate (รวม) |
-|---|---|---|---|---|
-| ท่าปกติ | 61/62 | 30/36 | 91/98 | 92.86% |
-| ไหล่ซ้ายสูง | 11/33 | 7/9 | 18/42 | 42.86% |
-| ไหล่ขวาสูง | 8/41 | 4/18 | 12/59 | 20.34% |
-| คอเอียงซ้าย | 7/12 | 12/13 | 19/25 | 76.00% |
-| คอเอียงขวา | 8/37 | 4/11 | 12/48 | 25.00% |
-| ก้มคอ | 11/44 | 0/17 | 11/61 | 18.03% |
-| เงยคอ | 18/45 | 2/2 | 20/47 | 42.55% |
-| **รวมท่าที่ต้องแจ้งเตือน** | **63/212 (29.72%)** | **29/70 (41.43%)** | **92/282** | **32.62%** |
-| รวมทั้งหมด | 124/274 (45.26%) | 59/106 (55.66%) | 183/380 | 48.16% |
+| ประเภท | ชุด A (เดิม) | ชุด B (เดิม) | รวม A+B (เดิม) | Event Detection Rate (รวมเดิม) | ชุด B (ระบบรุ่นปัจจุบัน) |
+|---|---|---|---|---|---|
+| ท่าปกติ | 61/62 | 30/36 | 91/98 | 92.86% | 30/36 |
+| ไหล่ซ้ายสูง | 11/33 | 7/9 | 18/42 | 42.86% | 5/9 |
+| ไหล่ขวาสูง | 8/41 | 4/18 | 12/59 | 20.34% | 5/18 |
+| คอเอียงซ้าย | 7/12 | 12/13 | 19/25 | 76.00% | 11/13 |
+| คอเอียงขวา | 8/37 | 4/11 | 12/48 | 25.00% | 3/11 |
+| ก้มคอ | 11/44 | 0/17 | 11/61 | 18.03% | 0/17 |
+| เงยคอ | 18/45 | 2/2 | 20/47 | 42.55% | 2/2 |
+| **รวมท่าที่ต้องแจ้งเตือน** | **63/212 (29.72%)** | **29/70 (41.43%)** | **92/282** | **32.62%** | **26/70 (37.14%)** |
+| รวมทั้งหมด | 124/274 (45.26%) | 59/106 (55.66%) | 183/380 | 48.16% | 56/106 (52.83%) |
+
+คอลัมน์ "เดิม" คือผลจากการทดสอบครั้งแรก ซึ่งใช้เกณฑ์ไหล่ −2°/+4° และประมวลผลทุกเฟรม (30 Hz) คอลัมน์ "ระบบรุ่นปัจจุบัน" คือผลจากการรันคลิปชุด B เดิมซ้ำด้วยเกณฑ์ไหล่ −3°/+3° และอัตราตรวจจับ 15 Hz ตามระบบรุ่นปัจจุบัน ชุด A ไม่ได้รันซ้ำเพราะไม่มีไฟล์วิดีโอและผลรายเฟรมของชุด A ในการวิเคราะห์ครั้งนี้ เกณฑ์ไหล่ใหม่ทำให้ไหล่ขวาสูงตรวจพบเพิ่มขึ้น (4/18 เป็น 5/18) แต่ไหล่ซ้ายสูงลดลง (7/9 เป็น 5/9) และอัตราตรวจจับที่ลดลงเป็น 15 Hz ทำให้เหตุการณ์สั้นบางเหตุการณ์ตรวจไม่พบ ท่าที่ต้องแจ้งเตือนของชุด B จึงลดจากร้อยละ 41.43 เป็น 37.14 (เมื่อรันซ้ำที่ 30 Hz ด้วยเกณฑ์ใหม่ได้ 28/70 หรือร้อยละ 40.00)
 
 **ตาราง 13** ผลการตรวจพบเหตุการณ์ในท่านั่งธรรมชาติแยกรายคลิป (ชุด B)
 
-| คลิป | ความยาว (นาที) | ท่าปกติ | ท่าที่ต้องแจ้งเตือน | รวม |
-|---|---|---|---|---|
-| B-1 | 10.2 | 9/13 | 7/25 (28.0%) | 16/38 (42.1%) |
-| B-2 | 10.7 | 15/16 | 16/31 (51.6%) | 31/47 (66.0%) |
-| B-3 | 10.1 | 6/7 | 6/14 (42.9%) | 12/21 (57.1%) |
-| **รวม** | **31.0** | **30/36 (83.3%)** | **29/70 (41.4%)** | **59/106 (55.7%)** |
+| คลิป | ความยาว (นาที) | ท่าปกติ | ท่าที่ต้องแจ้งเตือน | รวม | ท่าที่ต้องแจ้งเตือน (ระบบรุ่นปัจจุบัน) |
+|---|---|---|---|---|---|
+| B-1 | 10.2 | 9/13 | 7/25 (28.0%) | 16/38 (42.1%) | 7/25 (28.0%) |
+| B-2 | 10.7 | 15/16 | 16/31 (51.6%) | 31/47 (66.0%) | 14/31 (45.2%) |
+| B-3 | 10.1 | 6/7 | 6/14 (42.9%) | 12/21 (57.1%) | 5/14 (35.7%) |
+| **รวม** | **31.0** | **30/36 (83.3%)** | **29/70 (41.4%)** | **59/106 (55.7%)** | **26/70 (37.1%)** |
 
 ตาราง 13 รายงานเฉพาะชุด B เนื่องจากผลของชุด A บันทึกเป็นผลรวม ผลแตกต่างระหว่างคลิปค่อนข้างมาก (ร้อยละ 28.0–51.6 สำหรับท่าที่ต้องแจ้งเตือน) แสดงว่าผลรวมขึ้นกับลักษณะการนั่งของแต่ละคลิป ในชุด B ท่าก้มคอตรวจไม่พบเลย (0/17) แม้เหตุการณ์ก้มคอหลายครั้งยาวกว่า 20 วินาที และในทั้งสองชุด ท่าด้านขวาตรวจพบน้อยกว่าท่าด้านซ้าย (ไหล่ขวาสูง 12/59 เทียบกับไหล่ซ้ายสูง 18/42 และคอเอียงขวา 12/48 เทียบกับคอเอียงซ้าย 19/25)
 
