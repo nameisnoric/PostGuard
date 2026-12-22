@@ -19,6 +19,7 @@ from app.services.personal_baseline_service import (
     PersonalBaselineConfig,
 )
 from app.ui.windows.main_window import MainWindow
+from app.ui.pages.monitoring_page import DETECTION_FRAME_INTERVAL
 from app.vision.camera_setup.camera_reference_contract import (
     ROLL_CORRECTION_USER_CONFIRMED,
     lock_camera_reference,
@@ -378,7 +379,7 @@ class DesktopWorkflowTests(unittest.TestCase):
         self.assertIs(self.window.pages.currentWidget(), monitor)
         for _ in range(10):
             monitor.update_frame()
-        self.assertEqual(monitor.detection_count, 2)
+        self.assertEqual(monitor.detection_count, 10 // DETECTION_FRAME_INTERVAL)
         with patch.object(APIClient, "pause_session", return_value=response({"session_id": 3, "status": "PAUSED", "pause_count": 1})):
             monitor.handle_pause_resume()
         self.assertTrue(monitor.is_paused)
@@ -392,7 +393,7 @@ class DesktopWorkflowTests(unittest.TestCase):
         summary_page = self.window.session_summary_page
         self.assertIs(self.window.pages.currentWidget(), summary_page)
         self.assertEqual(summary_page.current_summary["summary_save_status"], "SAVED")
-        self.assertEqual(summary_page.current_summary["detection_count"], 2)
+        self.assertEqual(summary_page.current_summary["detection_count"], 10 // DETECTION_FRAME_INTERVAL)
         self.assertTrue(summary_page.save_group.isHidden())
         self.assertEqual(monitor.stop_button.text(), "จบการตรวจจับ")
         self.assertEqual(self.save.call_args.args[1]["average_neck"], 2.0)

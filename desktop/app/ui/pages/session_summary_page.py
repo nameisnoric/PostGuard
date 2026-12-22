@@ -401,6 +401,10 @@ class SessionSummaryPage(
             "ตรวจพบใบหน้า: --"
         )
 
+        self.rate_label = QLabel(
+            "ความเร็วตรวจจับ: --"
+        )
+
         for label, tone in (
             (
                 self.count_label,
@@ -413,6 +417,10 @@ class SessionSummaryPage(
             (
                 self.face_label,
                 "cyan",
+            ),
+            (
+                self.rate_label,
+                "blue",
             ),
         ):
             card = QFrame()
@@ -1241,6 +1249,27 @@ class SessionSummaryPage(
     # ========================================================
 
     @staticmethod
+    def format_detection_rate(
+        summary: dict,
+    ) -> str:
+        rate = summary.get(
+            "detection_rate_hz"
+        )
+        mean_ms = summary.get(
+            "detection_processing_ms_mean"
+        )
+
+        if not isinstance(rate, (int, float)):
+            return "ความเร็วตรวจจับ: N/A"
+
+        text = f"ความเร็วตรวจจับ: {rate:.1f} ครั้ง/วินาที"
+
+        if isinstance(mean_ms, (int, float)):
+            text += f" (ประมวลผล {mean_ms:.0f} ms/ครั้ง)"
+
+        return text
+
+    @staticmethod
     def format_angle(
         value,
     ) -> str:
@@ -1611,6 +1640,12 @@ class SessionSummaryPage(
                     )
                 )
             )
+
+        self.rate_label.setText(
+            self.format_detection_rate(
+                summary
+            )
+        )
 
         self.shoulder_label.setText(
             (

@@ -53,7 +53,7 @@ flowchart TD
     I --> N[Dashboard / History: ตรวจจับต่อ]
     N --> I
     N --> S
-    I --> J[ตรวจจับทุก 5 เฟรม → เทียบ Baseline → เก็บสถิติ]
+    I --> J[ตรวจจับทุก 2 เฟรม → เทียบ Baseline → เก็บสถิติ]
     J --> K[Experimental Alert เมื่อเอียงต่อเนื่องถึง 60 วินาที]
     I --> P[Pause: หยุด timer และ reset ระยะเวลาต่อเนื่อง]
     P --> I
@@ -73,7 +73,7 @@ flowchart TD
 - Recovery endpoint `POST /sessions/{session_id}/interrupt` ตรวจเจ้าของ รองรับ Retry และไม่อนุญาตให้เปลี่ยน COMPLETED เป็น INTERRUPTED
 - หากตรวจ Session ค้างไม่สำเร็จหรือผู้ใช้ยกเลิก จะไม่เริ่ม Session ใหม่ ผู้ใช้กด Monitor เพื่อทดลองใหม่ได้
 - Baseline ต้องเห็นทั้ง Pose และ Face และมีค่า shoulder tilt, neck lateral tilt, neck flexion และ eye-distance proxy ครบ เก็บอย่างน้อย 60 ตัวอย่างภายในเวลาอย่างน้อย 15 วินาที ตรวจ valid ratio และความนิ่ง ก่อนให้ผู้ใช้ยืนยัน Candidate Baseline
-- Monitoring ใช้ timer 30 ms และตรวจจับทุก 5 เฟรม; อัตราจริงขึ้นกับเวลาประมวลผล
+- Monitoring ใช้ timer 30 ms และตรวจจับทุก 2 เฟรม (Baseline ยังทุก 5 เฟรม); อัตราจริงขึ้นกับเวลาประมวลผล
 - Threshold ทดลองเริ่มที่ 0 ซึ่งปิดการจำแนกเอียงคอ ต้องกำหนดมากกว่า 0 ก่อนทดลอง Alert
 - Threshold นี้ยังไม่ใช่เกณฑ์ทางคลินิกที่ผ่าน validation; Full Risk Score ยังไม่พร้อม แสดง N/A และส่ง NULL
 - Pause/Resume ใช้ session_id เดิม และยังถือ camera resource ไว้; เวลาท่าทางต่อเนื่องจะเริ่มใหม่หลัง Pause

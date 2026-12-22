@@ -119,6 +119,9 @@ RISK_LEVELS = (
 )
 CAMERA_LOSS_GRACE_SECONDS = 60.0
 CAMERA_RECONNECT_INTERVAL_SECONDS = 2.0
+# Run detection on every Nth camera frame (~15 Hz with the 30 ms timer).
+DETECTION_FRAME_INTERVAL = 2
+DETECTION_RATE_MAX_GAP_SECONDS = 1.0
 CAMERA_MOVEMENT_DEBUG = os.getenv("POSTGUARD_CAMERA_DEBUG") == "1"
 
 
@@ -305,6 +308,9 @@ class MonitoringPage(QWidget):
         # ====================================================
 
         self.detection_count = 0
+        self.detection_processing_ms = []
+        self.detection_interval_seconds = []
+        self.last_detection_monotonic = None
         self.pose_detected_count = 0
         self.face_detected_count = 0
 
@@ -2401,6 +2407,9 @@ class MonitoringPage(QWidget):
         # ====================================================
 
         self.detection_count = 0
+        self.detection_processing_ms = []
+        self.detection_interval_seconds = []
+        self.last_detection_monotonic = None
         self.pose_detected_count = 0
         self.face_detected_count = 0
 
@@ -5251,16 +5260,19 @@ class MonitoringPage(QWidget):
         # ====================================================
         # 4. DETECTION
         #
-        # Process every 5 camera frames.
+        # Process every DETECTION_FRAME_INTERVAL camera frames.
         # ====================================================
 
         if (
             self.detector is not None
             and
-            self.frame_count % 5 == 0
+            self.frame_count % DETECTION_FRAME_INTERVAL == 0
         ):
 
             try:
+
+                detection_started = time.perf_counter()
+                self._record_detection_interval()
 
                 result = (
                     self.detector.process_frame(
@@ -5314,6 +5326,11 @@ class MonitoringPage(QWidget):
 
                 self._update_detection_labels(
                     result
+                )
+
+                self.detection_processing_ms.append(
+                    (time.perf_counter() - detection_started)
+                    * 1000.0
                 )
 
             except Exception as error:
@@ -5922,6 +5939,9 @@ class MonitoringPage(QWidget):
             # ====================================================
 
             self.detection_count = 0
+            self.detection_processing_ms = []
+            self.detection_interval_seconds = []
+            self.last_detection_monotonic = None
             self.pose_detected_count = 0
             self.face_detected_count = 0
 
@@ -6024,6 +6044,50 @@ class MonitoringPage(QWidget):
     # ========================================================
     # BUILD SESSION SUMMARY
     # ========================================================
+
+    def _record_detection_interval(self) -> None:
+        """Store the gap between detection cycles (pauses excluded)."""
+
+        now = time.monotonic()
+        previous = self.last_detection_monotonic
+        self.last_detection_monotonic = now
+
+        if previous is None:
+            return
+
+        gap = now - previous
+
+        # Gaps longer than this are pauses or camera loss, not frame rate.
+        if 0.0 < gap <= DETECTION_RATE_MAX_GAP_SECONDS:
+            self.detection_interval_seconds.append(gap)
+
+    def build_performance_summary(self) -> dict:
+        """Measured detection rate and per-cycle processing time."""
+
+        intervals = self.detection_interval_seconds
+        processing = sorted(self.detection_processing_ms)
+
+        rate = (
+            len(intervals) / sum(intervals)
+            if intervals and sum(intervals) > 0
+            else None
+        )
+
+        p95 = None
+        if processing:
+            k = (len(processing) - 1) * 0.95
+            lo = int(k)
+            hi = min(lo + 1, len(processing) - 1)
+            p95 = processing[lo] + (processing[hi] - processing[lo]) * (k - lo)
+
+        return {
+            "detection_rate_hz": rate,
+            "detection_processing_ms_mean": (
+                statistics.mean(processing) if processing else None
+            ),
+            "detection_processing_ms_p95": p95,
+            "detection_frame_interval": DETECTION_FRAME_INTERVAL,
+        }
 
     def build_session_summary(
         self,
@@ -6156,6 +6220,8 @@ class MonitoringPage(QWidget):
             "detection_count": (
                 self.detection_count
             ),
+
+            **self.build_performance_summary(),
 
             "pose_detected_count": (
                 self.pose_detected_count

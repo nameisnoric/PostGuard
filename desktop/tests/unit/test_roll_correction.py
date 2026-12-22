@@ -94,6 +94,7 @@ from app.ui.pages.camera_calibration_page import (
 )
 
 from app.ui.pages.monitoring_page import (
+    DETECTION_FRAME_INTERVAL,
     MonitoringPage,
 )
 from app.vision.camera_setup.camera_reference_contract import (
@@ -1650,8 +1651,13 @@ class DetectorInputTests(unittest.TestCase):
         page.detector = MagicMock()
         page.detector.process_frame.side_effect = grab
 
-        # Detection executes every fifth frame.
-        page.frame_count = 4
+        # Advance to the page's next detection frame
+        # (Monitoring: every 2nd frame, Baseline: every 5th).
+        page.frame_count = (
+            DETECTION_FRAME_INTERVAL - 1
+            if isinstance(page, MonitoringPage)
+            else 4
+        )
 
         # Camera movement is covered by a separate test suite.
         if isinstance(page, MonitoringPage):
