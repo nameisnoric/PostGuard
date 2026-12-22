@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Tahoma, 'Leelawadee UI', sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#333;stroke-width:1.4;rx:6}
+      .hl{fill:#eef4ff;stroke:#2b5fb3;stroke-width:1.6}
+      .t{text-anchor:middle;fill:#111}
+      .s{text-anchor:middle;fill:#555;font-size:11.5px}
+      .g{fill:none;stroke:#888;stroke-dasharray:6 4;stroke-width:1.2}
+      .gl{fill:#555;font-size:13px;font-weight:bold}
+      line,path.l{stroke:#333;stroke-width:1.4;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+
+  <!-- Desktop group -->
+  <rect class="g" x="15" y="15" width="680" height="690" rx="10"/>
+  <text class="gl" x="30" y="38">โปรแกรมเดสก์ท็อป PostGuard (ประมวลผลภายในเครื่อง, ไม่จัดเก็บภาพ)</text>
+
+  <!-- column 1: input pipeline -->
+  <rect class="box" x="40" y="60" width="200" height="50"/>
+  <text class="t" x="140" y="82">กล้องเว็บแคม</text><text class="s" x="140" y="99">สูงสุด 30 FPS</text>
+
+  <rect class="box" x="40" y="140" width="200" height="50"/>
+  <text class="t" x="140" y="162">รับภาพ (OpenCV)</text><text class="s" x="140" y="179">ตรวจตำแหน่ง/แนวกล้อง</text>
+
+  <rect class="hl" x="40" y="220" width="200" height="50" rx="6"/>
+  <text class="t" x="140" y="242">ชดเชยมุมเอียงกล้อง</text><text class="s" x="140" y="259">วิเคราะห์เส้นตรงในฉาก → หมุนภาพ</text>
+
+  <rect class="box" x="40" y="300" width="200" height="50"/>
+  <text class="t" x="140" y="322">MediaPipe</text><text class="s" x="140" y="339">Pose + Face Landmarks</text>
+
+  <rect class="box" x="40" y="380" width="200" height="66"/>
+  <text class="t" x="140" y="400">คำนวณคุณลักษณะ</text>
+  <text class="s" x="140" y="417">ไหล่เอียง · คอเอียงด้านข้าง</text>
+  <text class="s" x="140" y="433">ก้ม–เงยคอ · ระยะระหว่างดวงตา · EAR</text>
+
+  <rect class="box" x="40" y="476" width="200" height="50"/>
+  <text class="t" x="140" y="498">ตรวจคุณภาพข้อมูล</text><text class="s" x="140" y="515">ตัดเฟรมที่จุดสำคัญไม่ครบ</text>
+
+  <line x1="140" y1="110" x2="140" y2="138"/>
+  <line x1="140" y1="190" x2="140" y2="218"/>
+  <line x1="140" y1="270" x2="140" y2="298"/>
+  <line x1="140" y1="350" x2="140" y2="378"/>
+  <line x1="140" y1="446" x2="140" y2="474"/>
+
+  <!-- baseline -->
+  <rect class="hl" x="40" y="580" width="200" height="66" rx="6"/>
+  <text class="t" x="140" y="602">Personal Baseline</text>
+  <text class="s" x="140" y="619">เก็บค่าท่านั่งธรรมชาติ</text>
+  <text class="s" x="140" y="635">ก่อนเริ่ม Session</text>
+  <path class="l" d="M240,613 H300 V500 H318"/>
+
+  <!-- column 2: assessment -->
+  <rect class="box" x="320" y="476" width="190" height="50"/>
+  <text class="t" x="415" y="498">จำแนกท่าทาง</text><text class="s" x="415" y="515">เทียบ Baseline + เกณฑ์ Production</text>
+  <line x1="240" y1="501" x2="318" y2="501"/>
+
+  <rect class="box" x="320" y="380" width="190" height="66"/>
+  <text class="t" x="415" y="400">ติดตามความต่อเนื่อง</text>
+  <text class="s" x="415" y="417">ระยะเวลาคงท่าจากเวลาจริง</text>
+  <text class="s" x="415" y="433">(monotonic clock)</text>
+  <line x1="415" y1="476" x2="415" y2="448"/>
+
+  <rect class="hl" x="320" y="290" width="190" height="66" rx="6"/>
+  <text class="t" x="415" y="310">Modified RULA (1–7)</text>
+  <text class="s" x="415" y="327">คอ + คอเอียง + ไหล่ + คงท่า ≥60 วิ</text>
+  <text class="s" x="415" y="343">→ คะแนน 0–100 / ระดับความเสี่ยง</text>
+  <line x1="415" y1="380" x2="415" y2="358"/>
+
+  <rect class="box" x="320" y="200" width="190" height="56"/>
+  <text class="t" x="415" y="222">จัดการเหตุการณ์ความเสี่ยง</text>
+  <text class="s" x="415" y="240">เริ่ม / คงอยู่ / ฟื้นตัว / สิ้นสุด</text>
+  <line x1="415" y1="290" x2="415" y2="258"/>
+
+  <!-- blink & distance branch -->
+  <rect class="box" x="320" y="580" width="190" height="66"/>
+  <text class="t" x="415" y="600">ตรวจจับการกะพริบตา</text>
+  <text class="s" x="415" y="617">EAR + ปรับเทียบรายบุคคล</text>
+  <text class="s" x="415" y="633">อัตรากะพริบ/นาที · ระยะจากจอ</text>
+  <path class="l" d="M140,526 V560 H415 V578"/>
+
+  <!-- alert -->
+  <rect class="hl" x="545" y="200" width="130" height="56" rx="6"/>
+  <text class="t" x="610" y="222">แจ้งเตือน</text><text class="s" x="610" y="240">ท่าทาง / กะพริบน้อย</text>
+  <line x1="510" y1="228" x2="543" y2="228"/>
+  <path class="l" d="M510,613 H610 V258"/>
+
+  <!-- session -->
+  <rect class="box" x="545" y="80" width="130" height="66"/>
+  <text class="t" x="610" y="102">จัดการ Session</text>
+  <text class="s" x="610" y="119">เริ่ม/หยุด/ต่อ/จบ</text>
+  <text class="s" x="610" y="135">สรุปผลรายครั้ง</text>
+  <line x1="610" y1="200" x2="610" y2="148"/>
+
+  <!-- UI -->
+  <rect class="box" x="320" y="80" width="190" height="66"/>
+  <text class="t" x="415" y="102">ส่วนติดต่อผู้ใช้ (PySide6)</text>
+  <text class="s" x="415" y="119">เตรียมกล้อง · Baseline · ตรวจจับ</text>
+  <text class="s" x="415" y="135">แดชบอร์ด · รายงาน · ตั้งค่า</text>
+  <line x1="543" y1="113" x2="512" y2="113"/>
+
+  <!-- server group -->
+  <rect class="g" x="715" y="15" width="270" height="690" rx="10"/>
+  <text class="gl" x="730" y="38">ฝั่งเซิร์ฟเวอร์</text>
+
+  <rect class="box" x="745" y="80" width="210" height="66"/>
+  <text class="t" x="850" y="102">Backend API (FastAPI)</text>
+  <text class="s" x="850" y="119">บัญชีผู้ใช้ · Baseline · Session</text>
+  <text class="s" x="850" y="135">สรุปความเสี่ยง · ประวัติแจ้งเตือน</text>
+  <line x1="677" y1="113" x2="743" y2="113"/>
+  <text class="s" x="710" y="104">HTTPS</text>
+
+  <rect class="box" x="745" y="200" width="210" height="56"/>
+  <text class="t" x="850" y="222">PostgreSQL</text>
+  <text class="s" x="850" y="240">เก็บเฉพาะข้อมูลเชิงตัวเลข</text>
+  <line x1="850" y1="146" x2="850" y2="198"/>
+
+  <rect class="box" x="745" y="300" width="210" height="66"/>
+  <text class="t" x="850" y="322">หน้ารายงาน/ประวัติ</text>
+  <text class="s" x="850" y="339">สถิติย้อนหลัง · เปรียบเทียบ Session</text>
+  <path class="l" d="M955,113 H975 V333 H957"/>
+
+  <!-- legend -->
+  <rect class="hl" x="745" y="620" width="22" height="16" rx="3"/>
+  <text x="775" y="633" font-size="12" fill="#333">ส่วนเด่นของระบบ</text>
+  <rect class="box" x="745" y="648" width="22" height="16"/>
+  <text x="775" y="661" font-size="12" fill="#333">ส่วนประมวลผลทั่วไป</text>
+</svg>
